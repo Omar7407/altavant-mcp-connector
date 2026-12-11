@@ -1,0 +1,47 @@
+# Altavant Knowledge MCP
+
+Connect your own AI assistant to Altavant's reviewed company knowledge. The MCP is hosted in the cloud. You do not need to clone this repository or run a server on your computer.
+
+**MCP server URL**
+
+```text
+https://yufdgaslcqtspshcqpxp.supabase.co/functions/v1/altavant-mcp
+```
+
+Choose your client:
+
+| Client | Setup guide |
+| --- | --- |
+| ChatGPT on the web | [Connect ChatGPT](docs/chatgpt.md) |
+| Codex desktop or CLI | [Connect Codex](docs/codex.md) |
+| Claude Code | [Connect Claude Code](docs/claude-code.md) |
+| Gemini CLI | [Connect Gemini CLI](docs/gemini-cli.md) |
+
+This address is reachable on the public internet, but the knowledge is private. Each user signs in with their own Altavant Microsoft account. The MCP checks their identity before serving records. Do not paste a Microsoft client secret, Supabase key, or bearer token into any client configuration.
+
+## What the connection provides
+
+- `search`: find reviewed Altavant solution knowledge and dated observations.
+- `read`: open a returned record, the retrieval guidance (`guidance.altavant_knowledge`), or the complete outreach writing guidance (`guidance.outreach_voice`).
+
+The MCP also advertises an `altavant-knowledge` skill to clients that support the MCP Skills extension. Client support for that extension varies. `read(guidance.altavant_knowledge)` is the fallback. The skill helps the model retrieve and weigh evidence; it does not choose a user's strategy or permission to send messages. **Let each user’s model form and test its own hypotheses.**
+
+The MCP cannot send messages, change the knowledge bank, or update Scale. Use your assistant's own authorized tools for those actions.
+
+## Check your connection
+
+After sign-in, ask your assistant:
+
+> Use Altavant Knowledge to search for what we offer an apparel inventory operations lead. Show the search query, returned record IDs, and which records you read. Separate company facts from hypotheses. Before drafting any outreach, read `guidance.outreach_voice`.
+
+You should see `search` and `read` tool calls. A useful answer should cite the records it used and keep gaps visible. A configured server or a successful login alone does not prove that the model used the knowledge well.
+
+## Connection details and status
+
+- [Endpoint and OAuth discovery addresses](docs/endpoints.md)
+- [Connection problems](docs/troubleshooting.md)
+- [Security and publication boundary](SECURITY.md)
+
+As of 11 December 2026, the live server passed an owner Microsoft sign-in, OAuth token exchange, MCP initialization, tool listing, skill listing, `search`, and `read`. A separate Altavant team member and actual ChatGPT, Codex, Claude Code, and Gemini CLI sessions have **not** been accepted yet. These guides describe setup supported by each client's current documentation; they are not claims that all four clients already passed with this server.
+
+This repository contains connection instructions only. It is not the knowledge bank, server source, a second hosted MCP, or a listing in any model provider's public plugin directory.
