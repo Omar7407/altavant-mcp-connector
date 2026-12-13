@@ -16,4 +16,4 @@ The setup guide pins the helper by commit and digest. The private sales skill is
 
 Claude Code and Gemini CLI use a small local skill that reads the signed-in team guide. Other clients may expose more CRM actions than the eight selected for new Codex connections. Review workspace and client permissions before use.
 
-The local Codex helper can create a dedicated sales folder. Its project configuration requires live connections at startup, so an outage can block that project. The helper never grants project trust. It inspects the local Codex prompt preview in memory for tool names and skill presence. It neither prints nor saves the preview. Verify both reads again in your desktop chat.
+The normal setup uses user-level connections. The legacy optional `--prepare-project` flag can create a dedicated sales folder. Its project configuration requires live connections at startup, so an outage can block that project. The helper never grants project trust. It inspects the local Codex prompt preview in memory for tool names and skill presence. It neither prints nor saves the preview. Verify both reads again in your desktop chat.

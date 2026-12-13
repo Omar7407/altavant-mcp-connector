@@ -1,12 +1,14 @@
 # Altavant Sales | Team setup
 
-Copy this line into your work assistant. If it cannot open links, attach this Markdown file with the same request.
+**Prefer to paste the server URLs yourself?** [Open the manual setup guide](https://github.com/Omar7407/altavant-mcp-connector/blob/main/MANUAL.md).
+
+For guided setup, copy this line into your work assistant. If it cannot open links, attach this Markdown file with the same request.
 
 > Set up Altavant Sales in this assistant. Connect Altavant Knowledge and Twenty CRM, load the sales skill and verify both with live reads. Use https://raw.githubusercontent.com/Omar7407/altavant-mcp-connector/main/SETUP.md
 
 Use your own Altavant Microsoft account. Confirm the **Altavant Consulting** workspace. Each person completes their own sign-in. Some assistants require a workspace admin. Connecting these services does not give your assistant control of LinkedIn, email or WhatsApp.
 
-**Test coverage on 13 December 2026.** On macOS, signed-in reads and skill discovery passed through the local Codex client. A separate desktop chat missed both tools during startup. The dedicated folder passed fresh CLI visibility checks. A desktop chat retest remains pending. Claude Code registration reached the authentication step. Signed-in checks in Claude, ChatGPT web and Gemini CLI remain unverified.
+**Pilot status.** Check both connections in the actual chat before outreach. A successful terminal login can coexist with a signed-out desktop app. The test at the end of this guide checks live reads. It does not change customer data. Confirm that prior messages and opt-outs are available before relying on the CRM for deduplication.
 
 ## For the assistant
 
@@ -23,14 +25,14 @@ Both use Streamable HTTP and OAuth. Use automatic registration (DCR) if offered.
 
 ### Local Codex
 
-Use this route only in local Codex. The helper installs the private skill, prepares a dedicated sales folder and checks local connections. Finish with the live chat test. Do not install the loader below.
+Use this route only in local Codex. Use the user's existing Codex profile. The helper checks connections and installs the private skill. Do not create a project, change trust or require sales tools at startup for all chats. Finish with the live chat test. Do not install the loader below.
 
 1. Work from a fresh private temporary directory outside any project, using the user's normal Codex home. Keep their existing settings. Check for Python 3.9+ and a current Codex CLI. On macOS the helper also checks the Codex CLI bundled with ChatGPT or Codex. On Windows use Python 3 via `py -3` or `python`. No package installation is required if prerequisites are present.
 2. Download [connect.py](https://raw.githubusercontent.com/Omar7407/altavant-mcp-connector/ab76f5690922b960be27f43af62cdb57f0fd7889/connect.py) as a file into that directory. Verify SHA-256 `035b5f483654bfbd8544f7d4046be5ae1d7ae1c8ac68759dc1aaf9a1bea3833f` and inspect the file before running it. Stop if the digest differs. Do not execute code piped from a URL.
-3. Run `python3 -u connect.py --prepare-project` with the local Python interpreter and keep the process running while the user signs in. On a fresh install the helper configures only `altavant` and `twenty` via Codex, then opens each missing OAuth login in sequence. It reuses matching names or aliases. It checks signed-in reads and installs the digest-verified private skill at `$CODEX_HOME/skills/altavant-sales/SKILL.md` (normally under `~/.codex`). For verification only, run `python3 -u /path/to/connect.py --check` from the sales project, using the actual path of the verified helper.
-4. The helper prepares `~/Documents/Altavant Sales/.codex/config.toml`. Only this project requires both servers to finish connecting before startup. Leave trust decisions to the user. Ask them to open **Altavant Sales** as a project in local Codex and review the trust prompt. A visibility warning before the folder is trusted is a pending check. If required, restart the Codex session from MCP settings. Do not install duplicate servers.
-5. Report the signed-in reads, skill discovery and fresh CLI prompt visibility separately. Distinguish the successful company read from testing CRM writes. If installation fails, report the failing step. Do not overwrite a conflicting entry or skill. On interrupted login, retry the installer. For expired access use the compatible CLI printed by the helper to run `codex mcp login NAME` for the affected entry locally. Then retry. Never expose a login URL in a shared transcript.
-6. Start the fresh chat test below in **Altavant Sales**. A CLI check cannot prove that a separate desktop chat received the tools. If either namespace is missing, keep that chat unverified, inspect `/mcp` and retry once after both are ready. A plugin-directory search alone cannot verify a local MCP connection. Remove only your temporary download.
+3. Run `python3 -u connect.py` with the local Python interpreter and keep the process running while the user signs in. On a fresh install the helper configures only `altavant` and `twenty` via Codex, then opens each missing OAuth login in sequence. It reuses matching names or aliases. It checks signed-in reads and installs the digest-verified private skill at `$CODEX_HOME/skills/altavant-sales/SKILL.md` (normally under `~/.codex`). For verification only, run `python3 -u /path/to/connect.py --check` from an ordinary working directory, using the actual path of the verified helper.
+4. Check both entries in the user's actual Codex app under Settings, MCP servers. If the app reports a missing sign-in, use its own Authenticate action for that server. Successful terminal reads can coexist with failed desktop sign-in. Do not repeat terminal login when only the desktop reports missing authorization.
+5. In a fresh ordinary chat, run the read test below. If the assistant cannot start another chat, provide the test prompt. Report background reads, skill discovery and actual chat calls separately. A warning from an older helper may mention a sales project. Use the actual chat test to decide readiness. Do not create a folder to clear that warning.
+6. If the assistant sees no tools, check the current client's MCP status, connection errors and workspace policy. After a verified correction, retry once in a fresh chat. If still missing, report the affected client and stop that setup path. Preserve existing configurations. Remove only temporary downloads.
 
 ### Claude Code
 
@@ -54,7 +56,7 @@ gemini mcp add --transport http --scope user altavant https://yufdgaslcqtspshcqp
 gemini mcp add --transport http --scope user twenty https://crm.omarelkateb.com/mcp
 ```
 
-Use `/mcp auth altavant` and `/mcp auth twenty` inside Gemini CLI where needed. Install the loader below in `~/.gemini/skills/altavant-sales/SKILL.md`. Reload skills or open a new session, then run the checks.
+If Gemini disables user connections in an untrusted location, use an existing trusted location of the user’s choice. Never grant trust automatically. Use `/mcp auth altavant` and `/mcp auth twenty` inside Gemini CLI where needed. Install the loader below in `~/.gemini/skills/altavant-sales/SKILL.md`. Reload skills or open a new session, then run the checks.
 
 ### ChatGPT web
 
@@ -65,6 +67,10 @@ In a fresh chat, use the @ picker to select **both** connected apps on the test 
 ### Claude web or desktop
 
 Use the Connectors settings and connect both existing entries. If allowed, add each missing endpoint as a custom web connector using OAuth and automatic registration. Team or Enterprise users may need the owner to add it first. Enable both in the chat and run the read checks. Use the private skill for this conversation unless a supported persistent skill has been installed.
+
+### Gemini web
+
+Check [Google eligibility](https://support.google.com/gemini/answer/17209137) before attempting setup. If eligible and approved for company data, follow [the two manual connection steps](https://github.com/Omar7407/altavant-mcp-connector/blob/main/MANUAL.md#gemini-web). Otherwise use another supported company-approved assistant.
 
 ### Other assistants
 
@@ -92,7 +98,14 @@ If the current session cannot see newly added tools, report setup as pending and
 1. Call Altavant Knowledge `read` with `{"section_id":"guidance.altavant_sales"}`. Verify a matching skill record with text. Apply it within this read-only test. Check `guidance.altavant_knowledge` and `guidance.outreach_voice` the same way without printing private content.
 2. Call Altavant Knowledge `search` with `{"question":"apparel inventory counting"}`. Read a returned ID and give the ID and one supported fact. If empty, report the gap.
 3. Confirm the expected workspace during sign-in. Call Twenty `find_records` with `{"objectName":"company","select":["id"],"limit":1}`. Report whether one company was returned. Keep customer details private. If workspace identity is unclear, pause that check.
-4. Report each actual tool used, whether the sales skill is persistent or session-only, and any blockers. CRM writing remains untested.
+4. Report each actual tool used, whether the sales skill is persistent or session-only, and any blockers. Check whether Twenty offers create and update in this chat without calling either. Report each as unavailable, advertised but untested, or verified in a separate authorized test. Confirm channel access only when requested. Optional enrichment and meeting tools can be absent.
+
+### If verification fails
+
+- **Tools missing in this chat.** Check the selected app, project, trust and startup status. Use the client's active tool list, including matching aliases. Retry the failed read once after startup completes. If this chat cannot refresh, use a fresh chat in the correct project. Installing duplicates will not repair a stale chat.
+- **Sign-in required.** Reconnect only the affected service from this client with the user's own work account. If a background client can read but this chat cannot, report the difference. Do not copy credentials, change authentication storage or switch to someone's account.
+- **No rows.** A successful empty query is different from failed authentication. Verify workspace and visibility. Leave the record check pending. Never seed a customer to pass setup.
+- **Read-only access.** Report what works. Flag missing write capabilities before accepting a task that depends on saving progress. Do not widen permissions. Never test setup with a send, invitation, paid lookup or CRM change.
 
 **Fresh chat test**
 
@@ -100,6 +113,8 @@ If the current session cannot see newly added tools, report setup as pending and
 
 **Everyday use**
 
-> Use Altavant Sales to find three UAE apparel prospects. Check Altavant Knowledge and Twenty CRM first. Draft only.
+> For Altavant, find three UAE apparel prospects. Check company evidence and our team’s contact history first. Draft only.
+
+Verify the assistant actually used both services. If it picked other sources, explicitly select both connections and load the sales guide. Keep automatic selection unverified until it works in a fresh chat.
 
 Reference guides for [Codex skills](https://developers.openai.com/codex/skills/), [ChatGPT plugins](https://help.openai.com/en/articles/12584461), [Claude Code MCP](https://code.claude.com/docs/en/mcp), [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude connectors](https://support.claude.com/en/articles/11175166), [Gemini CLI MCP](https://geminicli.com/docs/tools/mcp-server/) and [Gemini skills](https://geminicli.com/docs/cli/skills/).
