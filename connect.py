@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import tempfile
 
 KB, CRM = "altavant", "twenty"
 URLS = {
@@ -16,7 +17,8 @@ URLS = {
 }
 TOOLS = ["find_records", "search_records", "group_records", "list_object_metadata_names",
          "get_object_metadata", "get_field_metadata", "create_records", "update_record"]
-SHA = "6e9dbde1058e85c94651556250a2dd3f7f9a0fe30a1aac118215cd2d497acd8e"
+SHA = "312f4a37a72b41550718c1eee5ada658d9c35361012e7b60b8f0618c8877413d"
+PREVIOUS_SHA = "6e9dbde1058e85c94651556250a2dd3f7f9a0fe30a1aac118215cd2d497acd8e"
 HOME = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser().resolve()
 SKILL = HOME / "skills" / "altavant-sales" / "SKILL.md"
 
@@ -117,9 +119,33 @@ def preflight(items):
                   name + " has different settings or is disabled. Left unchanged.")
     check(not SKILL.is_symlink() and not SKILL.parent.is_symlink(), "Existing skill link left untouched.")
     if SKILL.exists():
-        check(hashlib.sha256(SKILL.read_bytes()).hexdigest() == SHA, "Different sales skill left untouched.")
+        check(SKILL.is_file() and hashlib.sha256(SKILL.read_bytes()).hexdigest() in (SHA, PREVIOUS_SHA), "Different sales skill left untouched.")
     elif SKILL.parent.exists():
         check(not any(SKILL.parent.iterdir()), "Existing skill directory left untouched.")
+
+
+def install_skill(data):
+    check(hashlib.sha256(data).hexdigest() == SHA, "Unrecognized hosted skill.")
+    # Update only a byte-identical prior release. Preserve all user edits.
+    preflight({})
+    SKILL.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if not SKILL.exists():
+        with os.fdopen(os.open(SKILL, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "wb") as f:
+            f.write(data)
+        return
+    if SKILL.read_bytes() == data:
+        return
+    with tempfile.NamedTemporaryFile(dir=SKILL.parent, delete=False) as f:
+        tmp = Path(f.name)
+        try:
+            f.write(data)
+            f.close()
+            check(not SKILL.is_symlink() and not SKILL.parent.is_symlink()
+                  and hashlib.sha256(SKILL.read_bytes()).hexdigest() == PREVIOUS_SHA,
+                  "Changed local skill left untouched.")
+            os.replace(tmp, SKILL)
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 def configure():
@@ -240,10 +266,8 @@ def verify(install):
         check(crm.get("success") and crm["result"].get("records")
               and crm["result"]["records"][0].get("id"), "Could not verify a CRM company read.")
         print("PASS Twenty company read. No CRM writes attempted.")
-        if install and not SKILL.exists():
-            SKILL.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-            with os.fdopen(os.open(SKILL, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "wb") as f:
-                f.write(data)
+        if install:
+            install_skill(data)
         check(SKILL.is_file() and SKILL.read_bytes() == data, "Private skill missing or changed.")
         result = client.rpc("skills/list", cwds=[cwd], forceReload=True)
         matches = [x for row in result["data"] for x in row["skills"] if x["name"] == "altavant-sales"]
