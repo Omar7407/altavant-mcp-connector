@@ -148,6 +148,66 @@ def configure():
             check(result.returncode == 0, "Login incomplete. Run codex mcp login " + n + " locally, then retry.")
 
 
+def prepare_project():
+    """Make the live connections required only for a dedicated sales folder."""
+    project = Path.home() / "Documents" / "Altavant Sales"
+    target = project / ".codex" / "config.toml"
+    lines = []
+    for name, selection in [(KB, ["search", "read"]), (CRM, TOOLS)]:
+        result = subprocess.run([CLI, "mcp", "get", name, "--json"], capture_output=True, timeout=30)
+        check(result.returncode == 0, "Could not check the current connection.")
+        info = json.loads(result.stdout)
+        check(info.get("enabled") and info["transport"].get("url") == URLS[name],
+              "Server settings changed. Retry setup.")
+        allowed = info.get("enabled_tools")
+        check((allowed is None or set(selection) <= set(allowed))
+              and not set(selection).intersection(info.get("disabled_tools") or []),
+              "Preserving a more restrictive tool selection. Review the sales project manually.")
+        check(name.isascii(), "Review non-ASCII server alias manually.")
+        lines.append(f'[mcp_servers.{name}]\nurl = "{URLS[name]}"\nrequired = true\n'
+                     'startup_readiness = "connection"\nstartup_timeout_sec = 30\n'
+                     f'enabled_tools = {json.dumps(selection)}\n')
+    config = "\n".join(lines).encode()
+    check(all(not p.is_symlink() for p in [project, target.parent, target]), "Project link left untouched.")
+    if target.exists():
+        check(target.is_file() and target.read_bytes() == config, "Different project settings left untouched.")
+    else:
+        project.mkdir(parents=True, mode=0o700, exist_ok=True)
+        check(not any(project.iterdir()), "Existing nonempty sales project left untouched.")
+        target.parent.mkdir(mode=0o700)
+        with target.open("xb") as f:
+            f.write(config)
+    print("Sales project:", project)
+    print("Open that folder in Codex. Review and accept project trust yourself if prompted.")
+    return project
+
+
+def check_visibility(project):
+    # Inspect a fresh prompt locally. Never log or save the user's prompt/context.
+    result = subprocess.run([CLI, "debug", "prompt-input", "Check sales readiness"],
+                            cwd=project, capture_output=True, timeout=90)
+    check(result.returncode == 0, "Could not inspect fresh prompt. Check /mcp in the sales project.")
+    names = set()
+    skill = False
+    for item in json.loads(result.stdout):
+        if item.get("role") != "developer":
+            continue
+        for part in item.get("content", []):
+            if not isinstance(part, dict):
+                continue
+            text = part.get("text", "")
+            skill |= any(line.startswith("- altavant-sales:") for line in text.splitlines())
+            for line in text.partition("Deferred tool namespaces:")[2].splitlines():
+                if line.startswith("- mcp__"):
+                    names.add(line[2:].split(":")[0].strip())
+    missing = [name for name in URLS if "mcp__" + name not in names]
+    if not skill:
+        missing.append("altavant-sales skill")
+    check(not missing, "Fresh CLI prompt missing " + ", ".join(missing)
+          + ". Open the trusted sales folder and check /mcp before trying the read test.")
+    print("PASS fresh CLI prompt advertises both MCPs and the skill. Test live calls in the actual chat.")
+
+
 def verify(install):
     with Codex() as client:
         cwd = os.getcwd()
@@ -189,12 +249,14 @@ def verify(install):
         matches = [x for row in result["data"] for x in row["skills"] if x["name"] == "altavant-sales"]
         check(len(matches) == 1 and matches[0]["enabled"] and Path(matches[0]["path"]).resolve() == SKILL.resolve(),
               "Check disabled or duplicate altavant-sales skills in this project.")
-        print("PASS verified private skill and Codex discovery. Open a fresh chat for newly installed tools.")
+        print("PASS private skill installed and discoverable in the local Codex client.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Verify only, without setup or login")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Verify reads and prompt visibility in the current folder")
+    mode.add_argument("--prepare-project", action="store_true", help="Also prepare a dedicated sales folder")
     args = parser.parse_args()
     try:
         CLI = binary()
@@ -205,6 +267,7 @@ if __name__ == "__main__":
         else:
             configure()
         verify(not args.check)
+        check_visibility(prepare_project() if args.prepare_project else Path.cwd())
     except Stop as e:
         sys.exit("Incomplete: " + str(e))
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, IndexError) as e:
