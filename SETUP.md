@@ -6,7 +6,7 @@ Copy this line into your work assistant. If it cannot open links, attach this Ma
 
 Use your own Altavant Microsoft account. Confirm the **Altavant Consulting** workspace. Each person completes their own sign-in. Some assistants require a workspace admin. Connecting these services does not give your assistant control of LinkedIn, email or WhatsApp.
 
-**Test coverage on 13 December 2026.** Both signed-in reads and skill discovery passed in local Codex on macOS. Claude Code registration reached the authentication step. Signed-in checks in Claude, ChatGPT web and Gemini CLI remain unverified.
+**Test coverage on 13 December 2026.** On macOS, signed-in reads and skill discovery passed through the local Codex client. A separate desktop chat missed both tools during startup. The dedicated folder passed fresh CLI visibility checks. A desktop chat retest remains pending. Claude Code registration reached the authentication step. Signed-in checks in Claude, ChatGPT web and Gemini CLI remain unverified.
 
 ## For the assistant
 
@@ -23,13 +23,14 @@ Both use Streamable HTTP and OAuth. Use automatic registration (DCR) if offered.
 
 ### Local Codex
 
-Use this route only in local Codex. The helper already installs the private skill and runs the checks. Do not install the loader below.
+Use this route only in local Codex. The helper installs the private skill, prepares a dedicated sales folder and checks local connections. Finish with the live chat test. Do not install the loader below.
 
 1. Work from a fresh private temporary directory outside any project, using the user's normal Codex home. Keep their existing settings. Check for Python 3.9+ and a current Codex CLI. On macOS the helper also checks the Codex CLI bundled with ChatGPT or Codex. On Windows use Python 3 via `py -3` or `python`. No package installation is required if prerequisites are present.
-2. Download [connect.py](https://raw.githubusercontent.com/Omar7407/altavant-mcp-connector/45dbb44b95fc925dc8d5be979ed8c919bb62e10d/connect.py) as a file into that directory. Verify SHA-256 `a2edfb367c02d51d8f73da878fc281752a7cd115bde3d8901edbc12c0046614d` and inspect the file before running it. Stop if the digest differs. Do not execute code piped from a URL.
-3. Run `python3 -u connect.py` with the local Python interpreter and keep the process running while the user signs in. On a fresh install the helper configures only `altavant` and `twenty` via Codex, then opens each missing OAuth login in sequence. It reuses matching names or aliases. It checks signed-in reads and installs the digest-verified private skill at `$CODEX_HOME/skills/altavant-sales/SKILL.md` (normally under `~/.codex`). If the user asks for verification only, run `python3 -u connect.py --check` instead.
-4. Report the three PASS lines only if observed. Distinguish the successful company read from testing CRM writes. If installation fails, report the failing step. Do not overwrite a conflicting entry or skill. On interrupted login, retry the installer. For expired access use the compatible CLI printed by the helper to run `codex mcp login NAME` for the affected entry locally. Then retry. Never expose a login URL in a shared transcript.
-5. Tell the user to start a fresh Codex chat after success. The current thread may still have the old tools. Remove only your temporary download.
+2. Download [connect.py](https://raw.githubusercontent.com/Omar7407/altavant-mcp-connector/ab76f5690922b960be27f43af62cdb57f0fd7889/connect.py) as a file into that directory. Verify SHA-256 `035b5f483654bfbd8544f7d4046be5ae1d7ae1c8ac68759dc1aaf9a1bea3833f` and inspect the file before running it. Stop if the digest differs. Do not execute code piped from a URL.
+3. Run `python3 -u connect.py --prepare-project` with the local Python interpreter and keep the process running while the user signs in. On a fresh install the helper configures only `altavant` and `twenty` via Codex, then opens each missing OAuth login in sequence. It reuses matching names or aliases. It checks signed-in reads and installs the digest-verified private skill at `$CODEX_HOME/skills/altavant-sales/SKILL.md` (normally under `~/.codex`). For verification only, run `python3 -u /path/to/connect.py --check` from the sales project, using the actual path of the verified helper.
+4. The helper prepares `~/Documents/Altavant Sales/.codex/config.toml`. Only this project requires both servers to finish connecting before startup. Leave trust decisions to the user. Ask them to open **Altavant Sales** as a project in local Codex and review the trust prompt. A visibility warning before the folder is trusted is a pending check. If required, restart the Codex session from MCP settings. Do not install duplicate servers.
+5. Report the signed-in reads, skill discovery and fresh CLI prompt visibility separately. Distinguish the successful company read from testing CRM writes. If installation fails, report the failing step. Do not overwrite a conflicting entry or skill. On interrupted login, retry the installer. For expired access use the compatible CLI printed by the helper to run `codex mcp login NAME` for the affected entry locally. Then retry. Never expose a login URL in a shared transcript.
+6. Start the fresh chat test below in **Altavant Sales**. A CLI check cannot prove that a separate desktop chat received the tools. If either namespace is missing, keep that chat unverified, inspect `/mcp` and retry once after both are ready. A plugin-directory search alone cannot verify a local MCP connection. Remove only your temporary download.
 
 ### Claude Code
 
