@@ -1,5 +1,7 @@
 # Connect Codex
 
+For Altavant Sales, use the [one-link setup](../SETUP.md). The steps below connect company knowledge alone. Reuse an existing connection with the same URL.
+
 Use a current Codex desktop app or CLI with remote Streamable HTTP MCP and OAuth support. Check `codex mcp add --help`: it must show `--url`; `codex mcp --help` must show `login`. Older CLIs that lack these cannot follow the command below.
 
 ## Codex desktop

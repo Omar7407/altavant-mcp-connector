@@ -2,6 +2,16 @@
 
 Connect your own AI assistant to Altavant's reviewed company knowledge. The MCP is hosted in the cloud. You do not need to clone this repository or run a server on your computer.
 
+## Altavant Sales for Codex
+
+[Set up both MCPs and the sales skill](SETUP.md) with one prompt. Paste this into local Codex.
+
+> Set up Altavant Sales for me and verify both connections using https://raw.githubusercontent.com/Omar7407/altavant-mcp-connector/main/SETUP.md
+
+Use your Altavant Microsoft account. The setup checks both connections without writing to the CRM. The sales skill stays behind sign-in.
+
+## Company knowledge only
+
 **MCP server URL**
 
 ```text

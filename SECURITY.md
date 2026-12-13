@@ -9,3 +9,7 @@ The model and its host receive knowledge returned by the MCP. Each user should u
 This repository is not an OpenAI, Anthropic, or Google marketplace listing. Client-specific setup and actual access still depend on the client and its workspace policy.
 
 If you find a security problem, contact the repository owner privately. Do not include credentials or private knowledge in a public issue.
+
+## Codex team setup
+
+The setup guide pins the helper by commit and digest. The private sales skill is fetched after sign-in and checked against a separate digest. Codex manages OAuth. The CRM uses its own workspace permissions. Tool selection in Codex narrows the default interface but cannot restrict other clients. Never attach local Codex configuration, OAuth output or customer data to a support issue.
