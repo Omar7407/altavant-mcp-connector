@@ -22,6 +22,9 @@ Use **Streamable HTTP** and **OAuth** for each. Choose **Automatic registration 
 
 ### ChatGPT
 
+After connection, [check an untagged request and set up the optional sales shortcut](SETUP.md#chatgpt-web). Knowledge retrieval and loading the sales guide are separate checks. Browser access depends on the current mode and account.
+
+
 1. Open [Plugins](https://chatgpt.com/plugins). Select **+**, then **Add custom MCP server**.
 2. Enter **Altavant Knowledge** and its server URL from step 1. Choose OAuth. Review the notice and select **Create as a plugin**. Install it.
 3. Repeat for **Twenty CRM**, using its own URL. In a new chat, type `@` and select both plugins. Complete each sign-in.

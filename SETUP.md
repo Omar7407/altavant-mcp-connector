@@ -27,10 +27,10 @@ Both use Streamable HTTP and OAuth. Use automatic registration (DCR) if offered.
 
 ### Local Codex
 
-Use this route only in local Codex. Use the user's existing Codex profile. The helper checks connections and installs the private skill. Do not create a project, change trust or require sales tools at startup for all chats. Finish with the live chat test. Do not install the loader below.
+Use this route only in local Codex. Use the user's existing Codex profile. The helper checks connections and installs the private skill. Running setup again upgrades the unchanged previous release. Custom edits stay untouched. Verification alone never updates a skill. Do not create a project, change trust or require sales tools at startup for all chats. Finish with the live chat test. Do not install the loader below.
 
 1. Work from a fresh private temporary directory outside any project, using the user's normal Codex home. Keep their existing settings. Check for Python 3.9+ and a current Codex CLI. On macOS the helper also checks the Codex CLI bundled with ChatGPT or Codex. On Windows use Python 3 via `py -3` or `python`. No package installation is required if prerequisites are present.
-2. Download [connect.py](https://raw.githubusercontent.com/Omar7407/altavant-mcp-connector/ab76f5690922b960be27f43af62cdb57f0fd7889/connect.py) as a file into that directory. Verify SHA-256 `035b5f483654bfbd8544f7d4046be5ae1d7ae1c8ac68759dc1aaf9a1bea3833f` and inspect the file before running it. Stop if the digest differs. Do not execute code piped from a URL.
+2. Download [connect.py](https://raw.githubusercontent.com/Omar7407/altavant-mcp-connector/5496652f32121c6ad94afed0e4bfcd8f0455cacd/connect.py) as a file into that directory. Verify SHA-256 `627fd85c749d6896ab54930b88bc888961e32c1b4fe97e809cf23497fc4dcb99` and inspect the file before running it. Stop if the digest differs. Do not execute code piped from a URL.
 3. Run `python3 -u connect.py` with the local Python interpreter and keep the process running while the user signs in. On a fresh install the helper configures only `altavant` and `twenty` via Codex, then opens each missing OAuth login in sequence. It reuses matching names or aliases. It checks signed-in reads and installs the digest-verified private skill at `$CODEX_HOME/skills/altavant-sales/SKILL.md` (normally under `~/.codex`). For verification only, run `python3 -u /path/to/connect.py --check` from an ordinary working directory, using the actual path of the verified helper.
 4. Check both entries in the user's actual Codex app under Settings, MCP servers. If the app reports a missing sign-in, use its own Authenticate action for that server. Successful terminal reads can coexist with failed desktop sign-in. Do not repeat terminal login when only the desktop reports missing authorization.
 5. In a fresh ordinary chat, run the read test below. If the assistant cannot start another chat, provide the test prompt. Report background reads, skill discovery and actual chat calls separately. A warning from an older helper may mention a sales project. Use the actual chat test to decide readiness. Do not create a folder to clear that warning.
@@ -64,7 +64,13 @@ If Gemini disables user connections in an untrusted location, use an existing tr
 
 Check for existing workspace plugins first. On [ChatGPT web](https://chatgpt.com/plugins), use Plugins → + → Add custom MCP server for each missing endpoint if the account allows it. Supply the exact name and URL from the table at each step. Choose OAuth. Have the user review the permission notice and tools, create and install each plugin, and sign in. If blocked, identify the missing workspace permission and give the user the two endpoint details for their admin. Business workspaces require an admin or owner for creation. Enterprise and Edu policies vary.
 
-In a fresh chat, use the @ picker to select **both** connected apps on the test message. For later messages needing fresh data or actions, select the relevant apps again. Use the read checks below, including the private skill read. A web chat cannot install a local Codex skill. Unless the workspace already provides the skill, request the private guide again in each new sales chat.
+Run the read checks below. Then try the everyday request in a fresh ordinary **Chat**, without tagging apps. Check whether the answer used the actual sales guide, product records and Twenty. A generic knowledge lookup or a plugin icon alone proves none of the other steps. An installed connector does not guarantee automatic selection. If the tool list looks outdated, refresh the plugin where supported.
+
+**One-time routing option.** If skills or persistent instructions are available, offer to save the following short instruction with the user's permission. Keep it scoped to sales. Keep the private guide on the server. Otherwise paste this line once at the start of a sales chat, selecting both apps with @ if necessary.
+
+> For Altavant sales tasks, including StokSmart, DataScan and Frequentiel, use Altavant Knowledge to read guidance.altavant_sales before selecting prospects. Follow it within my request, check Twenty CRM and report what you used or could not access.
+
+Regular Chat may have no signed-in browser. Use the tools available in that conversation. Return profile links and drafts for manual action when needed. If the seller reports sending one, check the exact recipient and activity before saving a user-reported event in Twenty. A separate ChatGPT Work session may offer a cloud browser. Verify availability, sign-in and platform restrictions for each task. Never assume an existing session or a search result grants access to a person's inbox.
 
 ### Claude web or desktop
 
@@ -143,7 +149,7 @@ If the current session cannot see newly added tools, report setup as pending and
 
 **Everyday use**
 
-> For Altavant, find three UAE apparel prospects. Check company evidence and our team’s contact history first. Draft only.
+> Find three UAE retail operations leaders for StokSmart on LinkedIn. Draft only. No invitations, sends, paid lookups or record changes. Show which sources you used and what you could not verify.
 
 Verify the assistant actually used both services. If it picked other sources, explicitly select both connections and load the sales guide. Keep automatic selection unverified until it works in a fresh chat.
 
