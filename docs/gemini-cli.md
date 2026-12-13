@@ -1,5 +1,7 @@
 # Connect Gemini CLI
 
+For both services and Altavant Sales, use the [team setup guide](../SETUP.md). This page covers company knowledge alone.
+
 Run this in a terminal with a current Gemini CLI installation:
 
 ```sh

@@ -1,8 +1,8 @@
 # Security and scope
 
-This is a public connection guide to a private, read-only service. It contains no company knowledge bank, customer transcript, token, Microsoft app secret, Supabase service key, or private test response.
+This public guide covers a private read-only knowledge service and a separate CRM with read and write permissions. It contains no company knowledge bank, customer transcript, token, Microsoft app secret, Supabase service key, or private test response.
 
-The server is reachable from the internet. It requires a user token, checks Altavant identity server-side, and exposes only `search` and `read`. Each teammate uses their own Microsoft sign-in. A shared URL is not shared access.
+The knowledge server is reachable from the internet. It requires a user token, checks Altavant identity server-side, and exposes only `search` and `read`. Each teammate uses their own Microsoft sign-in. A shared URL is not shared access.
 
 The model and its host receive knowledge returned by the MCP. Each user should use a client and account they are authorized to use for company work. This repository does not grant outreach, sending, publishing, or Scale writeback authority.
 
@@ -13,3 +13,5 @@ If you find a security problem, contact the repository owner privately. Do not i
 ## Codex team setup
 
 The setup guide pins the helper by commit and digest. The private sales skill is fetched after sign-in and checked against a separate digest. Codex manages OAuth. The CRM uses its own workspace permissions. Tool selection in Codex narrows the default interface but cannot restrict other clients. Never attach local Codex configuration, OAuth output or customer data to a support issue.
+
+Claude Code and Gemini CLI use a small local skill that reads the signed-in team guide. Other clients may expose more CRM actions than the eight selected for new Codex connections. Review workspace and client permissions before use.

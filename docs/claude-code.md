@@ -1,5 +1,7 @@
 # Connect Claude Code
 
+For both services and Altavant Sales, use the [team setup guide](../SETUP.md). This page covers company knowledge alone.
+
 Run this in a terminal with a current Claude Code installation:
 
 ```sh

@@ -2,13 +2,13 @@
 
 Connect your own AI assistant to Altavant's reviewed company knowledge. The MCP is hosted in the cloud. You do not need to clone this repository or run a server on your computer.
 
-## Altavant Sales for Codex
+## Altavant Sales for the team
 
-[Set up both MCPs and the sales skill](SETUP.md) with one prompt. Paste this into local Codex.
+[Use one setup guide](SETUP.md) for Codex, Claude Code, ChatGPT, Claude or Gemini CLI. Paste this into the assistant you use for work.
 
-> Set up Altavant Sales for me and verify both connections using https://raw.githubusercontent.com/Omar7407/altavant-mcp-connector/main/SETUP.md
+> Set up Altavant Sales in this assistant. Connect Altavant Knowledge and Twenty CRM, load the sales skill and verify both with live reads. Use https://raw.githubusercontent.com/Omar7407/altavant-mcp-connector/main/SETUP.md
 
-Use your Altavant Microsoft account. The setup checks both connections without writing to the CRM. The sales skill stays behind sign-in.
+Use your Altavant Microsoft account. Local Codex has a tested installer. Claude Code and Gemini CLI follow native setup steps and fetch the private skill on demand. Web assistants can guide you through the connector settings if your plan and workspace allow it. In a new web chat, select the relevant apps again and request the guide. The setup checks use read-only calls. A signed-in CRM connection can also offer write tools.
 
 ## Company knowledge only
 

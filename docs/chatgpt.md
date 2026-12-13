@@ -1,5 +1,7 @@
 # Connect ChatGPT
 
+For both services and Altavant Sales, use the [team setup guide](../SETUP.md). This page covers company knowledge alone.
+
 Use ChatGPT on the web. Workspace policy or your plan may restrict adding custom MCP plugins.
 
 1. Open [ChatGPT Plugins](https://chatgpt.com/plugins) and sign in to your own ChatGPT account.
