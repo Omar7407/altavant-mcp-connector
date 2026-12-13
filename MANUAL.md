@@ -63,6 +63,8 @@ Paste this in a new conversation with both connections selected.
 
 A successful read test should show a knowledge search, a record read and a CRM lookup. An empty CRM response needs a workspace or visibility check. Listed write tools do not establish write permission. Keep the first test read-only. Before real outreach, confirm the team's previous messages and opt-outs are available. A list of people alone cannot establish contact history.
 
+**Before live outreach, [check the channels in this chat](https://github.com/Omar7407/altavant-mcp-connector/blob/main/SETUP.md#check-the-channels-in-this-chat).** A working CRM login alone says nothing about the ability to read or send email.
+
 ## 4. Try an ordinary sales request
 
 > For Altavant, draft an opener for an apparel operations manager. Use our company evidence and check our team's contact history before suggesting a new contact. Do not send or save anything.
