@@ -109,6 +109,14 @@ Run this check as part of setup and again when the user asks for a new channel. 
 
 If something is missing, explain the missing action and offer the smallest fix. Use the assistant's supported plugin settings or the user's signed-in browser. Ask before adding a new provider. The user or workspace admin handles any required consent. Never silently enable another service, copy credentials, switch senders, use a developer's private scripts or spend credits during setup. Continue independent work. If a send depends on unavailable identity, history, sending or logging checks, leave it unsent and report the gap.
 
+### Verify one linked record in Twenty
+
+Use the exact object names below. A catalog can display plural names with underscores that fail in metadata lookups. For a setup test, restrict the results to IDs. First confirm the workspace with the user or their sign-in context. Never claim a workspace identity based on a record count.
+
+1. Call `find_records` with `{"objectName":"noteTarget","select":["id","noteId","targetPersonId","targetCompanyId"],"limit":1}`. If a link is returned, look up the matching `note` by its `id`. Confirm the linked person or company by ID. For tasks use `taskTarget`, `taskId` and `task`.
+2. For real outreach start at the matched person and company. For each, query `noteTarget` and `taskTarget` by `targetPersonId` or `targetCompanyId`. Follow the linked IDs to the notes and tasks. Deduplicate shared notes by ID, read the original event dates and check for newer activity. Do not treat an import date as the last contact date.
+3. If a link read fails, distinguish unavailable history from zero records. Do not use database totals as evidence that one person is safe to contact.
+
 **Test prompt**
 
 > Check my Altavant setup here for research, CRM history, LinkedIn, Snov enrichment and Outlook. Use only read-only checks. Show the available actions and the missing ones separately. No sends, paid lookups, installations or writes.
