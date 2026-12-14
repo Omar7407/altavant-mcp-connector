@@ -17,7 +17,8 @@ URLS = {
 }
 TOOLS = ["find_records", "search_records", "group_records", "list_object_metadata_names",
          "get_object_metadata", "get_field_metadata", "create_records", "update_record"]
-SHA = "312f4a37a72b41550718c1eee5ada658d9c35361012e7b60b8f0618c8877413d"
+SHA = "a7ebac11bdf8199a072f1102aba797efd3af7cc58abd356488484ac25d071660"
+V2_SHA = "312f4a37a72b41550718c1eee5ada658d9c35361012e7b60b8f0618c8877413d"
 PREVIOUS_SHA = "6e9dbde1058e85c94651556250a2dd3f7f9a0fe30a1aac118215cd2d497acd8e"
 HOME = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser().resolve()
 SKILL = HOME / "skills" / "altavant-sales" / "SKILL.md"
@@ -119,7 +120,7 @@ def preflight(items):
                   name + " has different settings or is disabled. Left unchanged.")
     check(not SKILL.is_symlink() and not SKILL.parent.is_symlink(), "Existing skill link left untouched.")
     if SKILL.exists():
-        check(SKILL.is_file() and hashlib.sha256(SKILL.read_bytes()).hexdigest() in (SHA, PREVIOUS_SHA), "Different sales skill left untouched.")
+        check(SKILL.is_file() and hashlib.sha256(SKILL.read_bytes()).hexdigest() in (SHA, V2_SHA, PREVIOUS_SHA), "Different sales skill left untouched.")
     elif SKILL.parent.exists():
         check(not any(SKILL.parent.iterdir()), "Existing skill directory left untouched.")
 
@@ -141,7 +142,7 @@ def install_skill(data):
             f.write(data)
             f.close()
             check(not SKILL.is_symlink() and not SKILL.parent.is_symlink()
-                  and hashlib.sha256(SKILL.read_bytes()).hexdigest() == PREVIOUS_SHA,
+                  and hashlib.sha256(SKILL.read_bytes()).hexdigest() in (V2_SHA, PREVIOUS_SHA),
                   "Changed local skill left untouched.")
             os.replace(tmp, SKILL)
         finally:
