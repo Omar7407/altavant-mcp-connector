@@ -12,6 +12,8 @@ For guided setup, paste this into your work assistant.
 
 Use your Altavant Microsoft account. For Codex, start with user-level connections. Verify both services in a new ordinary chat. No dedicated project is required for registration. Desktop sign-in still needs validation on each installation. Claude Code and Gemini CLI follow native setup steps and fetch the private skill on demand. Web assistants can guide you through the connector settings if your plan and workspace allow it. In a new web chat, select the relevant apps again and request the guide. The setup checks use read-only calls. A signed-in CRM connection can also offer write tools.
 
+**Upgrading an existing connection.** Run guided setup once to replace an unchanged earlier Codex sales skill. New installs keep a short loader. The loader calls the signed-in knowledge service on every sales request and resume, checks the current revision before actions, and stops if the service is unavailable. On a web client, ask for a live read with both apps selected. A client that skips the loader cannot be kept current by the server alone.
+
 ## Company knowledge only
 
 **MCP server URL**

@@ -62,7 +62,7 @@ Use the [Claude Code](SETUP.md#claude-code) or [Gemini CLI](SETUP.md#gemini-cli)
 
 Paste this in a new conversation with both connections selected.
 
-> Use Altavant Knowledge to read guidance.altavant_sales. Use that guide for this conversation. Search for apparel inventory counting and open one result. Use Twenty CRM to read one company ID without displaying it. Tell me the tools called, the knowledge record ID, whether the company read succeeded and whether create and update are available. Do not send, invite, enrich or change any records.
+> Make a fresh Altavant Knowledge read of guidance.altavant_sales. Read its freshness_check as section_id. Confirm status current with the same digest and revision. Pause if the check fails. Search for apparel inventory counting and open one result. Use Twenty CRM to read one company ID without displaying it. Tell me the tools called, the knowledge record ID, whether the company read succeeded and whether create and update are available. Do not send, invite, enrich or change any records.
 
 A successful read test should show a knowledge search, a record read and a CRM lookup. An empty CRM response needs a workspace or visibility check. Listed write tools do not establish write permission. Keep the first test read-only. Before real outreach, confirm the team's previous messages and opt-outs are available. A list of people alone cannot establish contact history.
 
@@ -74,4 +74,4 @@ A successful read test should show a knowledge search, a record read and a CRM l
 
 Check the tool activity. If either service is missing, select both again and retry the connection test. If the assistant used a different source, pause outreach and report the missing connection. Never assume a person is new when history is unavailable.
 
-**Manual connection and skill installation are separate.** Loading the guide in step 3 works for that conversation. In another chat, ask the assistant to read `guidance.altavant_sales` again if it has no persistent skill. Use [guided setup](SETUP.md) for a local skill where supported. LinkedIn, email, WhatsApp and browser access are separate from both connections.
+**Manual connection and skill installation are separate.** Load the guide again on every sales request and resume. In a client without a persistent loader, explicitly request a new read of `guidance.altavant_sales`. A saved guide cannot establish freshness. Use [guided setup](SETUP.md) for a local skill where supported. LinkedIn, email, WhatsApp and browser access are separate from both connections.

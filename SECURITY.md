@@ -12,7 +12,7 @@ If you find a security problem, contact the repository owner privately. Do not i
 
 ## Codex team setup
 
-The setup guide pins the helper by commit and digest. The private sales skill is fetched after sign-in and checked against a separate digest. Codex manages OAuth. The CRM uses its own workspace permissions. Tool selection in Codex narrows the default interface but cannot restrict other clients. Never attach local Codex configuration, OAuth output or customer data to a support issue.
+The setup guide pins the helper by commit and digest. The helper pins the small loader. It checks the digest of the authenticated guide and rechecks the revision with the same trusted server. No remote policy is installed or executed as code. This consistency check depends on the signed-in service and does not grant permission to act. Codex manages OAuth. The CRM uses its own workspace permissions. Tool selection in Codex narrows the default interface but cannot restrict other clients. Never attach local Codex configuration, OAuth output or customer data to a support issue.
 
 Claude Code and Gemini CLI use a small local skill that reads the signed-in team guide. Other clients may expose more CRM actions than the eight selected for new Codex connections. Review workspace and client permissions before use.
 
