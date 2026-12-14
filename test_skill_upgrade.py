@@ -10,23 +10,22 @@ import connect
 
 class Upgrade(unittest.TestCase):
     def test_only_reviewed_versions(self):
-        old, second, new = b"approved v1", b"approved v2", b"approved v3"
+        old, second, third, new = b"approved v1", b"approved v2", b"approved v3", b"approved v4"
         with tempfile.TemporaryDirectory() as d:
             skill = Path(d) / "sales" / "SKILL.md"
             with patch.multiple(connect, SKILL=skill, SHA=hashlib.sha256(new).hexdigest(),
-                                V2_SHA=hashlib.sha256(second).hexdigest(),
-                                PREVIOUS_SHA=hashlib.sha256(old).hexdigest()):
+                                PRIOR_SKILL_DIGESTS=frozenset(hashlib.sha256(v).hexdigest()
+                                                              for v in (old, second, third))):
                 connect.install_skill(new)
                 self.assertEqual(skill.read_bytes(), new)
-                skill.write_bytes(old)
-                connect.preflight({})
-                self.assertEqual(skill.read_bytes(), old)
-                connect.install_skill(new)
-                connect.install_skill(new)
-                self.assertEqual(skill.read_bytes(), new)
-                skill.write_bytes(second)
-                connect.install_skill(new)
-                self.assertEqual(skill.read_bytes(), new)
+                for previous in (old, second, third):
+                    skill.write_bytes(previous)
+                    connect.preflight({})
+                    self.assertEqual(skill.read_bytes(), previous)
+                    self.assertRaises(connect.Stop, connect.install_skill, previous)
+                    connect.install_skill(new)
+                    connect.install_skill(new)
+                    self.assertEqual(skill.read_bytes(), new)
                 skill.write_bytes(b"custom")
                 self.assertRaises(connect.Stop, connect.install_skill, new)
                 self.assertRaises(connect.Stop, connect.install_skill, b"unknown")
