@@ -10,7 +10,7 @@ import connect
 
 class Upgrade(unittest.TestCase):
     def test_only_reviewed_versions(self):
-        *prior, new = (f"approved v{i}".encode() for i in range(1, 8))
+        *prior, new = (f"approved v{i}".encode() for i in range(1, 9))
         with tempfile.TemporaryDirectory() as d:
             skill = Path(d) / "sales" / "SKILL.md"
             with patch.multiple(connect, SKILL=skill, SHA=hashlib.sha256(new).hexdigest(),
