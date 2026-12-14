@@ -10,15 +10,15 @@ import connect
 
 class Upgrade(unittest.TestCase):
     def test_only_reviewed_versions(self):
-        old, second, third, new = b"approved v1", b"approved v2", b"approved v3", b"approved v4"
+        old, second, third, fourth, new = (f"approved v{i}".encode() for i in range(1, 6))
         with tempfile.TemporaryDirectory() as d:
             skill = Path(d) / "sales" / "SKILL.md"
             with patch.multiple(connect, SKILL=skill, SHA=hashlib.sha256(new).hexdigest(),
                                 PRIOR_SKILL_DIGESTS=frozenset(hashlib.sha256(v).hexdigest()
-                                                              for v in (old, second, third))):
+                                                              for v in (old, second, third, fourth))):
                 connect.install_skill(new)
                 self.assertEqual(skill.read_bytes(), new)
-                for previous in (old, second, third):
+                for previous in (old, second, third, fourth):
                     skill.write_bytes(previous)
                     connect.preflight({})
                     self.assertEqual(skill.read_bytes(), previous)
