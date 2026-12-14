@@ -17,8 +17,9 @@ URLS = {
 }
 TOOLS = ["find_records", "search_records", "group_records", "list_object_metadata_names",
          "get_object_metadata", "get_field_metadata", "create_records", "update_record"]
-SHA = "45f7e0499bb5b24196a0d8efef15370bb96117e2089317d38c075f4c8df30a2c"
+SHA = "0af6ecfaaaa4d610b149ed52769e2fe6522b5395cdc111cc2d001464f8dc5dd3"
 PRIOR_SKILL_DIGESTS = frozenset({
+    "45f7e0499bb5b24196a0d8efef15370bb96117e2089317d38c075f4c8df30a2c",
     "40b268348b9c1a32a969300da907ce0d04e271c940faf0ae7de60c273c641ca1",
     "7adaaa3d43b9e2267b6e7638ee05648bf53cff453d9b19ed0ddfd183afc5ce4a",
     "7f7ea996792559ec002aebe0621f09e723b92eee6af131b2c53d0f34f72903e7",
