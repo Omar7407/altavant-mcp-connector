@@ -15,7 +15,7 @@ Use ChatGPT on the web. Workspace policy or your plan may restrict adding custom
 4. Choose **OAuth** authentication. This server advertises Dynamic Client Registration, so do not enter a Microsoft app client ID, client secret, Supabase key, or bearer token. If the form offers a client registration choice, use automatic discovery or Dynamic Client Registration.
 5. Review ChatGPT's risk notice, create the custom plugin, and install it in your personal plugins or allowed workspace.
 6. Open a chat, type `@`, select **Altavant Knowledge**, and ask it to search. Complete the Microsoft sign-in and consent flow if prompted.
-7. Confirm the plugin exposes `search` and `read`. A separate `contribute` tool may also appear. For the Sales Menu, type **Altavant** alone. Try the [test prompt](../README.md#check-your-connection).
+7. Confirm the plugin exposes `search` and `read`. A separate `contribute` tool may also appear. For the Sales Menu, type **/Altavant** alone. If the app intercepts the slash, say “Open the Altavant Sales Menu”. Try the [test prompt](../README.md#check-your-connection).
 
 The [Supabase Edge Function dashboard](https://supabase.com/dashboard/project/yufdgaslcqtspshcqpxp/functions/altavant-mcp) is an operator view, **not** the URL to paste into ChatGPT. The `/oauth/consent` page is opened by the OAuth flow; it is not the MCP server URL.
 

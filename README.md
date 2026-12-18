@@ -4,9 +4,9 @@ Connect your own AI assistant to Altavant's reviewed company knowledge. The MCP 
 
 ## Open the Sales Menu
 
-After connecting, type **Altavant** by itself. Pick an option in chat, reply with a number or describe your task. If you already know the job, say it directly. For example, “Altavant, help me prepare for my next meeting.”
+After connecting, type **/Altavant** by itself. Pick an option in chat, reply with a number or describe your task. If you already know the job, say it directly. For example, “Altavant, help me prepare for my next meeting.”
 
-If the assistant answers with a company description, select **Altavant Knowledge** in that chat and type **Altavant** again. The available controls and automatic selection depend on your assistant.
+If your app intercepts the slash or answers with a company description, select **Altavant Knowledge** and say **Open the Altavant Sales Menu**. Apps that list MCP prompts can show `Altavant` under their own command prefix.
 
 ## Altavant Sales for the team
 
