@@ -2,6 +2,12 @@
 
 Connect your own AI assistant to Altavant's reviewed company knowledge. The MCP is hosted in the cloud. You do not need to clone this repository or run a server on your computer.
 
+## Open the Sales Menu
+
+After connecting, type **Altavant** by itself. Pick an option in chat, reply with a number or describe your task. If you already know the job, say it directly. For example, “Altavant, help me prepare for my next meeting.”
+
+If the assistant answers with a company description, select **Altavant Knowledge** in that chat and type **Altavant** again. The available controls and automatic selection depend on your assistant.
+
 ## Altavant Sales for the team
 
 **[Add both connections manually](MANUAL.md)** using the two server URLs, or **[let your assistant guide setup](SETUP.md)**. No marketplace listing is required.
